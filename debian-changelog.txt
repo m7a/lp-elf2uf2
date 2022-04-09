@@ -1,0 +1,5 @@
+mdvl-elf2uf2 (1.0.0) stable; urgency=medium
+
+  * Package created with MDPC 2
+
+ -- Ma_Sys.ma Linux-Fan <Ma_Sys.ma@web.de>  Sun, 10 Apr 2022 01:31:16 +0200

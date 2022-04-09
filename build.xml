@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project default="build">
+
+<!-- APPLICATION METADATA -->
+<property name="masysma.target" value="_"/> 
+<property name="mdpc.name"      value="mdvl-elf2uf2"/>
+<property name="mdpc.section"   value="devel"/>
+<property name="mdpc.arch"      value="any"/>
+<property name="mdpc.descrs"    value="Convert ELF to Raspberry Pi PICO Programs"/>
+<property name="mdpc.descrl">
+ elf2uf2 is usually part of the Raspberry Pi Pico SDK.
+ It is provided as a separate program here fore use in conjunction with
+ mdvl-alire i.e. Ada support for Raspberry Pi Pico. The Ada compilation
+ generates elf files and this auxiliary tool converts them to bootable uf2
+ files.
+</property>
+
+<property name="mdpc.copyright"
+		value="Copyright 2020 (c) 2020 Raspberry Pi (Trading) Ltd."/>
+<property name="mdpc.lblock">
+License: BSD-3-Clause
+ Redistribution and use in source and binary forms, with or
+ without modification, are permitted provided that the
+ following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ 3. Neither the name of the copyright holder nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+ TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+</property>
+
+<property name="mdpc.file.install">
+build/tools/elf2uf2/build/elf2uf2 /usr/bin
+</property>
+
+<target name="download">
+	<!-- specify version to download here -->
+	<masysma_require_artifact
+		masysmaartifact="pico-sdk.git"
+		masysmaatarget="build"
+		masysmaabranch="1.3.0"
+		masysmaadef="https://github.com/raspberrypi/pico-sdk"/>
+</target>
+
+<target name="build" depends="download">
+	<mkdir dir="build/tools/elf2uf2/build"/>
+	<exec executable="cmake" dir="build/tools/elf2uf2/build">
+		<arg value=".."/>
+	</exec>
+	<exec executable="make" dir="build/tools/elf2uf2/build">
+		<arg value="-j8"/>
+	</exec>
+</target>
+
+<target name="clean"><delete dir="build"/></target>
+<target name="dist-clean" depends="clean"/>
+
+<!-- CI INTEGRATION -->
+<target name="package_triggered" depends="package">
+	<property name="masysma.ci.trigger"     value="newver"/>
+</target>
+<target name="package_triggered_i386" depends="package">
+	<property name="masysma.ci.trigger"     value="newver"/>
+	<property name="masysma.ci.runenv"      value="ssh"/>
+	<property name="masysma.ci.runenv.name" value="i386"/>
+</target>
+<target name="package_triggered_armhf" depends="package">
+	<property name="masysma.ci.trigger"     value="newver"/>
+	<property name="masysma.ci.runenv"      value="ssh"/>
+	<property name="masysma.ci.runenv.name" value="armhf"/>
+</target>
+
+<!-- CONSTANT TPL IMPORT -->
+<property environment="env"/>
+<condition property="masysma.internal.includepath.rel" value="${env.MDVL_CI_PHOENIX_ROOT}" else=".."><isset property="env.MDVL_CI_PHOENIX_ROOT"/></condition>
+<property name="masysma.internal.includepath" location="${masysma.internal.includepath.rel}"/>
+<property name="masysma.internal.loadpath" value="${masysma.internal.includepath}/co-build/ant-build-template.xml"/>
+<condition property="masysma.internal.load" value="file://${masysma.internal.loadpath}" else="https://raw.githubusercontent.com/m7a/co-build/master/ant-build-template.xml"><resourceexists><file file="${masysma.internal.loadpath}"/></resourceexists></condition>
+<import><url url="${masysma.internal.load}"/></import>
+
+</project>
