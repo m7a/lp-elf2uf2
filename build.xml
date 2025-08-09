@@ -10,7 +10,7 @@
 <property name="mdpc.descrl">
  elf2uf2 is usually part of the Raspberry Pi Pico SDK.
  It is provided as a separate program here fore use in conjunction with
- mdvl-alire i.e. Ada support for Raspberry Pi Pico. The Ada compilation
+ (mdvl-)alire i.e. Ada support for Raspberry Pi Pico. The Ada compilation
  generates elf files and this auxiliary tool converts them to bootable uf2
  files.
 </property>
